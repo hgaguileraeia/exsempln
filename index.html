@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Examen Semestral PLN - CECyTEC Sol de Oriente</title>
+  <style>
+    :root {
+      --primario: #0f4c81;
+      --secundario: #1b6ca8;
+      --fondo: #f2f5f9;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --borde: #cbd5e1;
+      --ok: #15803d;
+      --alerta: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+      user-select: none;
+    }
+
+    .contenedor {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .encabezado {
+      background: linear-gradient(135deg, var(--primario), var(--secundario));
+      color: var(--blanco);
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.18);
+    }
+
+    .encabezado h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+    }
+
+    .encabezado p {
+      margin: 2px 0;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .aviso-seguridad {
+      background-color: #fef3c7;
+      border-left: 4px solid #d97706;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .tarjeta {
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--borde);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .titulo-seccion {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primario);
+      margin: 0 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-puntos {
+      background: #e0f2fe;
+      color: var(--primario);
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      background-color: #fff;
+      color: var(--texto);
+      user-select: text;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--secundario);
+      box-shadow: 0 0 0 3px rgba(27, 108, 168, 0.15);
+    }
+
+    .fila-dos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .item-relacionar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .concepto-relacionar {
+      font-weight: 700;
+      color: var(--primario);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .pregunta-om {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .pregunta-om:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .texto-pregunta {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .opcion-radio {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.93rem;
+    }
+
+    .opcion-radio input[type="radio"] {
+      margin-top: 3px;
+      transform: scale(1.2);
+      accent-color: var(--primario);
+    }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .btn-enviar:active {
+      transform: scale(0.99);
+    }
+
+    /* Pantalla de Resultado Final */
+    #pantalla-resultado {
+      display: none;
+    }
+
+    .tarjeta-resultado {
+      background: #ffffff;
+      border: 3px solid var(--primario);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 76, 129, 0.16);
+    }
+
+    .calificacion-grande {
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--primario);
+      margin: 10px 0;
+    }
+
+    .datos-alumno-res {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .datos-alumno-res p {
+      margin: 5px 0;
+    }
+
+    .alerta-monitor {
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .monitor-limpio {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .monitor-alerta {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .folio-box {
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="encabezado">
+      <h1>Examen Semestral · PLN (3.er Semestre)</h1>
+      <p><strong>Plantel:</strong> CECyTEC Sol de Oriente</p>
+      <p><strong>Submódulo 2:</strong> Soluciona problemas con lenguaje natural</p>
+    </div>
+
+    <div class="aviso-seguridad" id="banner-vigilancia">
+      <strong>⚠️ Control de examen activo:</strong> No salgas de esta pantalla, no cambies de aplicación ni tomes capturas durante la evaluación; cualquier salida quedará registrada en tu boleta final.
+    </div>
+
+    <!-- FORMULARIO DEL EXAMEN -->
+    <form id="form-examen">
+      <!-- DATOS DEL ALUMNO -->
+      <div class="tarjeta">
+        <div class="titulo-seccion">
+          <span>Datos del Estudiante</span>
+          <span class="badge-puntos">Obligatorio</span>
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre completo (Apellidos y Nombre):</label>
+          <input type="text" id="nombre" placeholder="Ej. Pérez López Juan Carlos" required />
+        </div>
+
+        <div class="fila-dos">
+          <div class="campo">
+            <label for="grupo">Grupo:</label>
+            <input type="text" id="grupo" placeholder="Ej. 301" required />
+          </div>
+          <div class="campo">
+            <label for="lista">Número de lista:</label>
+            <input type="number" id="lista" min="1" max="60" placeholder="Ej. 15" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: RELACIONAR COLUMNAS (4 PUNTOS) -->
+      <div class="tarjeta">
+        <div class="titulo-seccion">
+          <span>I. Relaciona cada concepto con su definición</span>
+          <span class="badge-puntos">4 puntos (1 c/u)</span>
+        </div>
+
+        <div class="item-relacionar">
+          <div class="concepto-relacionar">1. PLN</div>
+          <select id="rel1" required>
+            <option value="">-- Selecciona una definición --</option>
+            <option value="pln">Procesamiento de Lenguaje Natural para que las máquinas entiendan texto o voz.</option>
+            <option value="chatbot">Asistente virtual diseñado para conversar y responder preguntas de usuarios.</option>
+            <option value="guardrail">Filtro de seguridad que bloquea respuestas falsas, sensibles o fuera de norma.</option>
+            <option value="token">Dividir un texto largo en palabras o fragmentos pequeños para analizarlo.</option>
+          </select>
+        </div>
+
+        <div class="item-relacionar">
+          <div class="concepto-relacionar">2. Chatbot</div>
+          <select id="rel2" required>
+            <option value="">-- Selecciona una definición --</option>
+            <option value="pln">Procesamiento de Lenguaje Natural para que las máquinas entiendan texto o voz.</option>
+            <option value="chatbot">Asistente virtual diseñado para conversar y responder preguntas de usuarios.</option>
+            <option value="guardrail">Filtro de seguridad que bloquea respuestas falsas, sensibles o fuera de norma.</option>
+            <option value="token">Dividir un texto largo en palabras o fragmentos pequeños para analizarlo.</option>
+          </select>
+        </div>
+
+        <div class="item-relacionar">
+          <div class="concepto-relacionar">3. Guardrail (Salvavidas)</div>
+          <select id="rel3" required>
+            <option value="">-- Selecciona una definición --</option>
+            <option value="pln">Procesamiento de Lenguaje Natural para que las máquinas entiendan texto o voz.</option>
+            <option value="chatbot">Asistente virtual diseñado para conversar y responder preguntas de usuarios.</option>
+            <option value="guardrail">Filtro de seguridad que bloquea respuestas falsas, sensibles o fuera de norma.</option>
+            <option value="token">Dividir un texto largo en palabras o fragmentos pequeños para analizarlo.</option>
+          </select>
+        </div>
+
+        <div class="item-relacionar">
+          <div class="concepto-relacionar">4. Tokenización</div>
+          <select id="rel4" required>
+            <option value="">-- Selecciona una definición --</option>
+            <option value="pln">Procesamiento de Lenguaje Natural para que las máquinas entiendan texto o voz.</option>
+            <option value="chatbot">Asistente virtual diseñado para conversar y responder preguntas de usuarios.</option>
+            <option value="guardrail">Filtro de seguridad que bloquea respuestas falsas, sensibles o fuera de norma.</option>
+            <option value="token">Dividir un texto largo en palabras o fragmentos pequeños para analizarlo.</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: RESPUESTA CORTA (2 PUNTOS) -->
+      <div class="tarjeta">
+        <div class="titulo-seccion">
+          <span>II. Pregunta de respuesta corta</span>
+          <span class="badge-puntos">2 puntos</span>
+        </div>
+
+        <div class="campo">
+          <label for="respuesta-corta">
+            Escribe el nombre de <strong>un asistente de Inteligencia Artificial</strong> visto en clase (por ejemplo: ChatGPT, Gemini, Meta AI o Claude):
+          </label>
+          <input type="text" id="respuesta-corta" placeholder="Escribe aquí el nombre del asistente..." required />
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: OPCIÓN MÚLTIPLE (4 PUNTOS) -->
+      <div class="tarjeta">
+        <div class="titulo-seccion">
+          <span>III. Selecciona la respuesta correcta</span>
+          <span class="badge-puntos">4 puntos (1 c/u)</span>
+        </div>
+        <div id="contenedor-om"></div>
+      </div>
+
+      <button type="submit" class="btn-enviar">Finalizar y Calificar Examen</button>
+    </form>
+
+    <!-- TARJETA FINAL DE CALIFICACIÓN -->
+    <div id="pantalla-resultado">
+      <div class="tarjeta-resultado">
+        <h2 style="margin:0; color:#0f4c81;">Resultado Oficial · Examen Semestral</h2>
+        <p style="margin:4px 0; font-size:0.9rem; color:#475569;">CECyTEC Sol de Oriente · Submódulo 2 (PLN)</p>
+
+        <div class="calificacion-grande" id="res-nota">0 / 10</div>
+
+        <div class="datos-alumno-res">
+          <p><strong>Alumno:</strong> <span id="res-nombre"></span></p>
+          <p><strong>Grupo:</strong> <span id="res-grupo"></span> &nbsp;|&nbsp; <strong>N.° de Lista:</strong> <span id="res-lista"></span></p>
+          <p><strong>Desglose:</strong> Relacionar: <span id="res-s1"></span>/4 · Corta: <span id="res-s2"></span>/2 · Opción múltiple: <span id="res-s3"></span>/4</p>
+          <p><strong>Fecha y hora:</strong> <span id="res-fecha"></span></p>
+        </div>
+
+        <div id="res-monitor" class="alerta-monitor monitor-limpio"></div>
+        <div class="folio-box" id="res-folio"></div>
+        <p style="font-size:0.85rem; color:#64748b; margin-top:12px;">
+          Muestra esta pantalla al docente para registrar tu calificación.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLAVE_STORAGE = "examen_pln_cecytec_semestral_v1";
+    let salidasPantalla = 0;
+    let examenFinalizado = false;
+
+    // Banco de 4 preguntas de opción múltiple fáciles
+    const bancoOM = [
+      {
+        id: "om1",
+        pregunta: "¿Qué ocurre cuando un modelo de IA tiene una 'alucinación'?",
+        opciones: [
+          { texto: "Inventa datos falsos que no estaban en la información proporcionada.", correcta: true },
+          { texto: "Apaga automáticamente la computadora del laboratorio.", correcta: false },
+          { texto: "Traduce el texto a tres idiomas distintos al mismo tiempo.", correcta: false }
+        ]
+      },
+      {
+        id: "om2",
+        pregunta: "¿Para qué se utiliza principalmente la métrica ROUGE en PLN?",
+        opciones: [
+          { texto: "Para evaluar la calidad de resúmenes automáticos comparándolos con una referencia.", correcta: true },
+          { texto: "Para medir la velocidad del internet en el salón de clases.", correcta: false },
+          { texto: "Para diseñar logotipos e imágenes en tercera dimensión.", correcta: false }
+        ]
+      },
+      {
+        id: "om3",
+        pregunta: "Si un usuario pide a un chatbot escolar cambiar su calificación o darle un teléfono privado, ¿qué debe hacer el asistente?",
+        opciones: [
+          { texto: "No inventar datos, bloquear la petición y pasar el caso a una persona del equipo.", correcta: true },
+          { texto: "Cambiar la calificación inmediatamente para ayudar al alumno.", correcta: false },
+          { texto: "Publicar los datos personales en internet.", correcta: false }
+        ]
+      },
+      {
+        id: "om4",
+        pregunta: "¿Cuál es la regla correcta sobre el uso del celular en el aula durante el curso?",
+        opciones: [
+          { texto: "Mantenerlo guardado y usarlo únicamente cuando el docente lo autorice con fin didáctico.", correcta: true },
+          { texto: "Usarlo libremente para videojuegos y redes sociales en cualquier momento.", correcta: false },
+          { texto: "Dejarlo conectado en las ventanas del salón.", correcta: false }
+        ]
+      }
+    ];
+
+    function mezclar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function renderizarOpcionMultiple() {
+      const contenedor = document.getElementById("contenedor-om");
+      const preguntasMezcladas = mezclar(bancoOM);
+
+      preguntasMezcladas.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "pregunta-om";
+
+        const titulo = document.createElement("div");
+        titulo.className = "texto-pregunta";
+        titulo.textContent = `${idx + 1}. ${item.pregunta}`;
+        div.appendChild(titulo);
+
+        const opcionesMezcladas = mezclar(item.opciones);
+        opcionesMezcladas.forEach((op) => {
+          const label = document.createElement("label");
+          label.className = "opcion-radio";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = item.id;
+          radio.value = op.correcta ? "1" : "0";
+          radio.required = true;
+
+          const span = document.createElement("span");
+          span.textContent = op.texto;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          div.appendChild(label);
+        });
+
+        contenedor.appendChild(div);
+      });
+    }
+
+    // Vigilancia de salidas de pantalla / cambio de app / intentos de captura
+    function registrarIncidencia() {
+      if (examenFinalizado) return;
+      salidasPantalla++;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) registrarIncidencia();
+    });
+
+    window.addEventListener("blur", () => {
+      registrarIncidencia();
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "PrintScreen") registrarIncidencia();
+    });
+
+    function normalizarTexto(txt) {
+      return txt
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function mostrarResultado(datos) {
+      examenFinalizado = true;
+      document.getElementById("form-examen").style.display = "none";
+      document.getElementById("banner-vigilancia").style.display = "none";
+      document.getElementById("pantalla-resultado").style.display = "block";
+
+      document.getElementById("res-nota").textContent = `${datos.total} / 10`;
+      document.getElementById("res-nombre").textContent = datos.nombre;
+      document.getElementById("res-grupo").textContent = datos.grupo;
+      document.getElementById("res-lista").textContent = datos.lista;
+      document.getElementById("res-s1").textContent = datos.s1;
+      document.getElementById("res-s2").textContent = datos.s2;
+      document.getElementById("res-s3").textContent = datos.s3;
+      document.getElementById("res-fecha").textContent = datos.fecha;
+      document.getElementById("res-folio").textContent = `Folio de verificación: ${datos.folio}`;
+
+      const monitor = document.getElementById("res-monitor");
+      if (datos.salidas === 0) {
+        monitor.className = "alerta-monitor monitor-limpio";
+        monitor.textContent = "✔ Sin salidas de pantalla ni cambios de aplicación detectados.";
+      } else {
+        monitor.className = "alerta-monitor monitor-alerta";
+        monitor.textContent = `⚠️ Atención: Se detectaron ${datos.salidas} salida(s) de pantalla o cambio(s) de app durante el examen.`;
+      }
+    }
+
+    // Revisar si ya contestó previamente en este celular
+    window.addEventListener("DOMContentLoaded", () => {
+      const guardado = localStorage.getItem(CLAVE_STORAGE);
+      if (guardado) {
+        try {
+          mostrarResultado(JSON.parse(guardado));
+          return;
+        } catch (e) {}
+      }
+      renderizarOpcionMultiple();
+    });
+
+    document.getElementById("form-examen").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const grupo = document.getElementById("grupo").value.trim().toUpperCase();
+      const lista = document.getElementById("lista").value.trim();
+
+      // Sección 1: Relacionar (4 puntos)
+      let s1 = 0;
+      if (document.getElementById("rel1").value === "pln") s1++;
+      if (document.getElementById("rel2").value === "chatbot") s1++;
+      if (document.getElementById("rel3").value === "guardrail") s1++;
+      if (document.getElementById("rel4").value === "token") s1++;
+
+      // Sección 2: Respuesta corta (2 puntos)
+      const respCorta = normalizarTexto(document.getElementById("respuesta-corta").value);
+      const asistentesValidos = ["chatgpt", "chat gpt", "gemini", "meta", "claude", "muse", "copilot"];
+      const s2 = asistentesValidos.some((ia) => respCorta.includes(ia)) ? 2 : 0;
+
+      // Sección 3: Opción múltiple (4 puntos)
+      let s3 = 0;
+      bancoOM.forEach((item) => {
+        const seleccionada = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (seleccionada && seleccionada.value === "1") {
+          s3++;
+        }
+      });
+
+      const total = s1 + s2 + s3;
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString("es-MX") + " " + ahora.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+      const folio = `PLN-${grupo}-L${lista}-${total}PTS-${ahora.getHours()}${ahora.getMinutes()}${ahora.getSeconds()}`;
+
+      const resultado = {
+        nombre,
+        grupo,
+        lista,
+        s1,
+        s2,
+        s3,
+        total,
+        salidas: salidasPantalla,
+        fecha,
+        folio
+      };
+
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(resultado));
+      mostrarResultado(resultado);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
